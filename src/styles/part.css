@@ -1,0 +1,13 @@
+.part {
+  all: unset;
+  display: block;
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--ring, var(--ink));
+    outline-offset: 3px;
+  }
+}

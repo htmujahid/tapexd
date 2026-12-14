@@ -1,0 +1,414 @@
+/*
+ * A real 3D scene. The front of the deck is at depth 0, the well goes back
+ * from there, and the door is hinged along its bottom edge.
+ */
+.bay {
+  --well: 74px;
+  --thickness: 44px;
+  position: relative;
+  z-index: 2;
+  height: 328px;
+  margin-inline: 3px;
+  border-radius: 9px;
+  background: #050606;
+  box-shadow: 0 1px 0 #fff;
+  perspective: 1300px;
+  perspective-origin: 50% 18%;
+}
+
+.bay-scene,
+.door {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.well-back {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 9px,
+      rgb(0 0 0 / 0.35) 9px 11px,
+      rgb(255 255 255 / 0.05) 11px 12px
+    ),
+    radial-gradient(ellipse at 50% 30%, #3a3f3e, #141616);
+  transform: translateZ(calc(var(--well) * -1));
+
+  /* A lamp above the tape, lit while the power is on. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 62% 75% at 50% 0,
+      rgb(240 242 236 / 0.24),
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 300ms;
+  }
+}
+
+.deck[data-power] .well-back::before {
+  opacity: 1;
+}
+
+.well-wall {
+  position: absolute;
+  background: linear-gradient(#202323, #0a0b0b);
+
+  &[data-side='top'],
+  &[data-side='bottom'] {
+    inset-inline: 0;
+    height: var(--well);
+  }
+
+  &[data-side='top'] {
+    top: 0;
+    transform: rotateX(-90deg);
+    transform-origin: 50% 0;
+  }
+
+  &[data-side='bottom'] {
+    bottom: 0;
+    background: #353939;
+    transform: rotateX(90deg);
+    transform-origin: 50% 100%;
+  }
+
+  &[data-side='left'],
+  &[data-side='right'] {
+    inset-block: 0;
+    width: var(--well);
+  }
+
+  &[data-side='left'] {
+    left: 0;
+    transform: rotateY(90deg);
+    transform-origin: 0 50%;
+  }
+
+  &[data-side='right'] {
+    right: 0;
+    transform: rotateY(-90deg);
+    transform-origin: 100% 50%;
+  }
+}
+
+.well-spindle {
+  position: absolute;
+  top: 138px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 42% 36%,
+      #fff 0 3px,
+      #a5a7a4 4px 10px,
+      transparent 10.5px
+    ),
+    conic-gradient(
+      from -12deg,
+      #d9dad7 24deg,
+      transparent 0 120deg,
+      #d9dad7 0 144deg,
+      transparent 0 240deg,
+      #d9dad7 0 264deg,
+      transparent 0
+    );
+  filter: drop-shadow(0 4px 3px #000);
+
+  &:nth-child(1) {
+    left: calc(50% - 97px);
+  }
+
+  &:nth-child(2) {
+    right: calc(50% - 97px);
+  }
+}
+
+/* Leaf springs that press the cassette into place. */
+.well-spring {
+  position: absolute;
+  top: 70px;
+  width: 22px;
+  height: 120px;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 11px 13px, #4b4f4e 0 4px, transparent 4.5px),
+    radial-gradient(circle at 11px 107px, #4b4f4e 0 4px, transparent 4.5px),
+    linear-gradient(90deg, #8b8e8c, #eceeea 45%, #8b8e8c);
+  box-shadow: 0 4px 6px rgb(0 0 0 / 0.7);
+
+  &[data-side='left'] {
+    left: 12px;
+  }
+
+  &[data-side='right'] {
+    right: 12px;
+  }
+}
+
+/* The pins that line the cassette up, and the rollers that pull the tape. */
+.well-pin,
+.well-roller {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 3px 4px #000;
+}
+
+.well-pin {
+  bottom: 62px;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle at 40% 35%, #fff, #8b8e8c);
+
+  &[data-side='left'] {
+    left: calc(50% - 160px);
+  }
+
+  &[data-side='right'] {
+    right: calc(50% - 160px);
+  }
+}
+
+.well-roller {
+  bottom: 40px;
+  width: 34px;
+  height: 34px;
+  background: radial-gradient(
+    circle,
+    #d9dad7 0 5px,
+    #0b0c0c 6px 7px,
+    #3a3d3d 8px 13px,
+    #222525 14px
+  );
+
+  &[data-side='left'] {
+    left: calc(50% - 122px);
+  }
+
+  &[data-side='right'] {
+    right: calc(50% - 122px);
+  }
+}
+
+.well-heads {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  display: flex;
+  align-items: end;
+  gap: 24px;
+  translate: -50% 0;
+
+  & i {
+    width: 26px;
+    height: 34px;
+    border-radius: 13px;
+    background: linear-gradient(90deg, #0b0c0c, #565a59 40%, #0b0c0c);
+    box-shadow: 0 4px 4px #000;
+
+    &:nth-child(2) {
+      width: 58px;
+      height: 46px;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(90deg, #7d807e, #fff 45%, #7d807e);
+    }
+  }
+}
+
+/* Only the cassette takes clicks. The door lies in the same plane as it. */
+.door {
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  transition: transform 560ms cubic-bezier(0.3, 1.35, 0.55, 1);
+
+  &[data-open] {
+    transform: rotateX(-27deg);
+  }
+}
+
+.door-front {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr 38px;
+  border-radius: 9px;
+  pointer-events: none;
+  transform: translateZ(12px);
+}
+
+.door-glass {
+  position: relative;
+  border: 16px solid #1b1d1d;
+  border-bottom-width: 0;
+  border-radius: 9px 9px 0 0;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 44%,
+      rgb(255 255 255 / 0.07) 44.2% 49%,
+      transparent 49.2%
+    ),
+    linear-gradient(
+      115deg,
+      rgb(255 255 255 / 0.15),
+      rgb(255 255 255 / 0.04) 38%,
+      transparent 38.2%
+    );
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+
+  /* The cut edge of the window: dark above, where it catches no light. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid;
+    border-color: #000 #4a4e4d #6d7170;
+    border-radius: 4px;
+    box-shadow: inset 0 8px 14px rgb(0 0 0 / 0.55);
+  }
+}
+
+.door-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 14px;
+  border-radius: 0 0 9px 9px;
+  background: linear-gradient(#2b2e2e, #161818);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+  color: #b9b6aa;
+  font-size: 14px;
+  line-height: 36px;
+  text-align: center;
+
+  @media (width < 70rem) {
+    font-size: 17px;
+  }
+}
+
+.door-screw {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background:
+    linear-gradient(35deg, transparent 43%, #2b2e2e 43% 57%, transparent 57%),
+    radial-gradient(circle at 40% 30%, #f4f5f2, #7d807e);
+  box-shadow: 0 1px 2px #000;
+
+  &:last-child {
+    rotate: 62deg;
+  }
+}
+
+/* The top of the front frame, seen once the door leans out. */
+.door-lip {
+  position: absolute;
+  inset-inline: 8px;
+  top: 0;
+  height: 12px;
+  background: linear-gradient(#4a4e4d, #303333);
+  transform: translateZ(12px) rotateX(-90deg);
+  transform-origin: 50% 0;
+}
+
+.door-rail {
+  position: absolute;
+  inset-block: 0;
+  width: 64px;
+  background: linear-gradient(#3d4140, #151717);
+
+  &[data-side='left'] {
+    left: 1px;
+    clip-path: polygon(0 5%, 100% 17%, 100% 100%, 0 100%);
+    transform: rotateY(90deg);
+    transform-origin: 0 50%;
+  }
+
+  &[data-side='right'] {
+    right: 1px;
+    clip-path: polygon(100% 5%, 0 17%, 0 100%, 100% 100%);
+    transform: rotateY(-90deg);
+    transform-origin: 100% 50%;
+  }
+}
+
+.door-floor {
+  position: absolute;
+  inset-inline: 1px;
+  bottom: 37px;
+  height: 56px;
+  background: #3d4140;
+  transform: rotateX(90deg);
+  transform-origin: 50% 100%;
+}
+
+.door-cassette {
+  pointer-events: auto;
+  position: absolute;
+  bottom: 39px;
+  left: calc(50% - 186px);
+  width: 372px;
+  transform-style: preserve-3d;
+  animation: drop-in 420ms cubic-bezier(0.3, 0, 0.5, 1);
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &[data-lifting] {
+    animation: lift-out 420ms cubic-bezier(0.5, 0, 0.8, 0.6) forwards;
+  }
+}
+
+.cassette-front {
+  display: block;
+}
+
+.cassette-top {
+  position: absolute;
+  inset-inline: 4px;
+  top: 0;
+  height: var(--thickness);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 8%,
+      #0c0d0d 0 13%,
+      transparent 0 87%,
+      #0c0d0d 0 92%,
+      transparent 0
+    ),
+    linear-gradient(transparent 47%, #0c0d0d 0 50%, transparent 0),
+    linear-gradient(#6d7170, #3d4140);
+  transform: rotateX(-90deg);
+  transform-origin: 50% 0;
+}
+
+@keyframes drop-in {
+  from {
+    translate: 0 -760px;
+  }
+}
+
+@keyframes lift-out {
+  to {
+    translate: 0 -760px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door {
+    transition: none;
+  }
+
+  .door-cassette,
+  .door-cassette[data-lifting] {
+    animation: none;
+  }
+}

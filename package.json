@@ -1,0 +1,29 @@
+{
+  "name": "tapexd",
+  "version": "0.0.0",
+  "description": "A cassette deck in the browser: record your voice or play your own songs.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "serve": "vp preview",
+    "check": "vp check",
+    "lint": "vp lint",
+    "fmt": "vp fmt"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@solidjs/web": "^2.0.0",
+    "@ui-sdk/core": "0.1.0-beta.25",
+    "@ui-sdk/solid": "0.1.0-beta.25",
+    "solid-js": "^2.0.0"
+  },
+  "devDependencies": {
+    "@solidjs/diagnostics": "^2.0.0",
+    "@solidjs/vite-plugin": "^3.0.0",
+    "eslint-plugin-solid": "~0.20.0",
+    "typescript": "^7.0.2",
+    "vite-plus": "1.10.0"
+  }
+}

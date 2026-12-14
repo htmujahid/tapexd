@@ -1,0 +1,295 @@
+.cassette {
+  --shell: #2d3030;
+  --shell-line: #4a4e4e;
+  display: block;
+  width: 100%;
+
+  &[data-blank] {
+    --shell: #8d918f;
+    --shell-line: #6d7170;
+  }
+}
+
+.cassette-shell {
+  fill: var(--shell);
+}
+
+.cassette-foot {
+  fill: rgb(255 255 255 / 0.08);
+  stroke: rgb(0 0 0 / 0.5);
+  stroke-width: 2;
+}
+
+.cassette-foot-light {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.25);
+}
+
+/* Moulded lines at the sides, to hold the cassette by. */
+.cassette-grip {
+  stroke: rgb(0 0 0 / 0.45);
+  stroke-width: 3;
+}
+
+.cassette-recess {
+  fill: rgb(0 0 0 / 0.35);
+  stroke: rgb(255 255 255 / 0.14);
+}
+
+.cassette-sink {
+  fill: rgb(0 0 0 / 0.4);
+}
+
+.cassette-hole,
+.cassette-window,
+.hub-hole {
+  fill: #121414;
+}
+
+/* Light catches the lower rim of each hole. */
+.cassette-hole {
+  stroke: rgb(255 255 255 / 0.2);
+  stroke-width: 1.5;
+}
+
+.cassette-screw {
+  fill: url('#steel');
+}
+
+.cassette-slot {
+  stroke: #3a3d3d;
+  stroke-width: 1.5;
+}
+
+.cassette-label {
+  fill: url('#paper');
+}
+
+.cassette-title,
+.cassette-artist,
+.cassette-minutes,
+.cassette-print,
+.cassette-badge {
+  fill: var(--ink);
+}
+
+.cassette-side {
+  fill: var(--cream);
+  font-weight: 600;
+  font-size: 23px;
+  text-anchor: middle;
+}
+
+.cassette-title {
+  font-weight: 600;
+  font-size: 21px;
+}
+
+.cassette-artist,
+.cassette-minutes {
+  font-size: 15px;
+}
+
+.cassette-minutes {
+  text-anchor: end;
+}
+
+.cassette-print {
+  font-size: 13px;
+  text-anchor: middle;
+}
+
+.cassette-line {
+  stroke: var(--ink);
+  opacity: 0.35;
+}
+
+.cassette-stripe {
+  stroke: var(--accent);
+  stroke-width: 8;
+}
+
+.cassette-stripe-thin {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.cassette-tape {
+  fill: url('#tape-pack');
+}
+
+.tape-groove {
+  fill: none;
+  stroke: rgb(0 0 0 / 0.22);
+}
+
+.window-rim {
+  fill: none;
+  stroke: rgb(0 0 0 / 0.16);
+  stroke-width: 4;
+}
+
+.cassette-edge,
+.window-edge {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.22);
+  stroke-width: 1.5;
+}
+
+.window-edge {
+  stroke: #8f8a7d;
+  stroke-width: 2.5;
+}
+
+.window-mark {
+  stroke: rgb(255 255 255 / 0.65);
+  stroke-width: 1.5;
+}
+
+.spindle {
+  fill: url('#steel');
+}
+
+.spindle-fin {
+  fill: #c3c5c2;
+}
+
+.spindle-tip {
+  fill: #55595a;
+}
+
+.hub-body {
+  fill: #dcdad2;
+  stroke: #a9a79f;
+}
+
+.hub-clamp {
+  fill: #b7b4aa;
+}
+
+.hub-ring,
+.hub-tooth {
+  fill: #f6f4ee;
+}
+
+.hub-ring {
+  stroke: #a9a79f;
+  stroke-width: 1.5;
+}
+
+.shelf {
+  --gap: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem var(--gap);
+  width: 100%;
+
+  /* Six in a row, when there is room for six. */
+  & > * {
+    width: clamp(7.5rem, (100% - 5 * var(--gap)) / 6, 12rem);
+  }
+}
+
+.add-songs {
+  box-sizing: border-box;
+  cursor: pointer;
+  line-height: 1.3;
+
+  & input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  &:focus-within .add-slot {
+    outline: 2px solid var(--desk-text);
+    outline-offset: 3px;
+  }
+
+  &:hover .add-slot {
+    background: rgb(255 255 255 / 0.12);
+  }
+}
+
+.add-slot {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  aspect-ratio: 400 / 252;
+  margin-bottom: 0.875rem;
+  border: 1.5px solid rgb(236 238 234 / 0.5);
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.05);
+
+  & svg {
+    width: 1.75rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+  }
+}
+
+.shelf-tape {
+  --ring: var(--desk-text);
+  align-self: start;
+  line-height: 1.3;
+
+  & .cassette {
+    border-radius: 3%;
+    box-shadow:
+      0 5px 0 -1px #0f1111,
+      0 10px 14px rgb(0 0 0 / 0.5);
+    transition: translate 140ms ease-out;
+  }
+
+  &:hover .cassette {
+    translate: 0 -6px;
+  }
+
+  &:disabled {
+    cursor: default;
+
+    & .cassette {
+      visibility: hidden;
+    }
+
+    & .shelf-slot {
+      outline: 2px dashed rgb(236 238 234 / 0.45);
+      outline-offset: -2px;
+    }
+  }
+}
+
+.shelf-slot :is(.cassette-artist, .cassette-minutes, .cassette-print) {
+  display: none;
+}
+
+.shelf-slot,
+.shelf-title,
+.shelf-details {
+  display: block;
+}
+
+.shelf-slot {
+  margin-bottom: 0.875rem;
+  border-radius: 6px;
+}
+
+.shelf-title {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.shelf-details {
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf-tape .cassette {
+    transition: none;
+  }
+}
